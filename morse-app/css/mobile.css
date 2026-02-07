@@ -1,0 +1,201 @@
+/* mobile.css - Mobile-specific styles and responsive adjustments */
+
+/* Small phones */
+@media (max-width: 380px) {
+  .tab-btn {
+    font-size: 11px;
+    padding: 10px 4px;
+  }
+
+  .tab-content {
+    padding: 12px;
+  }
+
+  .flashcard {
+    height: 220px;
+  }
+
+  .flashcard-char {
+    font-size: 40px;
+  }
+
+  .flashcard-morse {
+    font-size: 22px;
+  }
+
+  .tap-button {
+    width: 120px;
+    height: 120px;
+    font-size: 16px;
+  }
+
+  .conversation-log {
+    height: 240px;
+  }
+}
+
+/* Standard phones */
+@media (max-width: 480px) {
+  .tab-btn {
+    font-size: 13px;
+    padding: 12px 6px;
+  }
+
+  .morse-display {
+    font-size: 16px;
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .learning-mode-btn, .scenario-btn {
+    padding: 14px;
+  }
+
+  .mode-icon {
+    font-size: 24px;
+  }
+
+  .mode-title {
+    font-size: 15px;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) {
+  .tab-content {
+    padding: 24px;
+    max-width: 680px;
+  }
+
+  .flashcard {
+    height: 300px;
+  }
+
+  .tap-button {
+    width: 180px;
+    height: 180px;
+    font-size: 24px;
+  }
+
+  .conversation-log {
+    height: 400px;
+  }
+
+  .quiz-input-area input {
+    font-size: 22px;
+  }
+}
+
+/* Landscape mode adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .tab-nav {
+    position: relative;
+  }
+
+  .flashcard {
+    height: 180px;
+    margin: 8px auto;
+  }
+
+  .flashcard-char {
+    font-size: 36px;
+  }
+
+  .tap-button {
+    width: 100px;
+    height: 100px;
+    font-size: 14px;
+  }
+
+  .conversation-log {
+    height: 180px;
+  }
+}
+
+/* Safe area for notched phones */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .tab-nav {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Touch interactions - larger tap targets */
+@media (pointer: coarse) {
+  .primary-btn, .secondary-btn, .danger-btn, .success-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .small-btn {
+    min-height: 36px;
+  }
+
+  .tab-btn {
+    min-height: 48px;
+  }
+
+  textarea, input[type="text"] {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .tab-content {
+    animation: none;
+  }
+
+  .flashcard-inner {
+    transition: none;
+  }
+
+  .primary-btn:active, .secondary-btn:active,
+  .danger-btn:active, .success-btn:active {
+    transform: none;
+  }
+
+  .tap-button:active, .tap-button.tapping {
+    transform: none;
+  }
+}
+
+/* Dark mode system preference (if no toggle override) */
+@media (prefers-color-scheme: light) {
+  body:not(.dark-mode):not(.light-mode) {
+    --bg-dark: #f5f5f5;
+    --bg-light: #ffffff;
+    --bg-card: #f0f0f0;
+    --text-light: #1a1a2e;
+    --text-dark: #555555;
+    --text-muted: #888888;
+    --border-color: #dddddd;
+  }
+}
+
+/* PWA standalone mode */
+@media (display-mode: standalone) {
+  .tab-nav {
+    padding-top: 8px;
+  }
+}
+
+/* Print styles (for reference cards) */
+@media print {
+  .tab-nav, .tap-input, .button-group, .sim-buttons,
+  .flashcard-actions, .flashcard-buttons {
+    display: none;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .tab-content {
+    display: block;
+  }
+}

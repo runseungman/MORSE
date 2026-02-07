@@ -1,0 +1,68 @@
+[
+  {
+    "code": "QRL",
+    "question": "이 주파수 사용 중인가요?",
+    "statement": "이 주파수는 사용 중입니다",
+    "usage": "송신 전 주파수 확인"
+  },
+  {
+    "code": "QRM",
+    "question": "간섭이 있나요?",
+    "statement": "간섭을 겪고 있습니다",
+    "usage": "다른 국의 간섭"
+  },
+  {
+    "code": "QRN",
+    "question": "잡음으로 어려움을 겪고 있나요?",
+    "statement": "잡음으로 어려움을 겪고 있습니다",
+    "usage": "자연 잡음"
+  },
+  {
+    "code": "QRQ",
+    "question": "더 빨리 보낼까요?",
+    "statement": "더 빨리 보내세요",
+    "usage": "속도 증가 요청"
+  },
+  {
+    "code": "QRS",
+    "question": "더 천천히 보낼까요?",
+    "statement": "더 천천히 보내세요",
+    "usage": "속도 감소 요청"
+  },
+  {
+    "code": "QRV",
+    "question": "준비됐나요?",
+    "statement": "준비됐습니다",
+    "usage": "수신 준비 확인"
+  },
+  {
+    "code": "QRZ",
+    "question": "누가 저를 부르나요?",
+    "statement": "당신은 ...에게 호출당하고 있습니다",
+    "usage": "콜사인 확인"
+  },
+  {
+    "code": "QSB",
+    "question": "제 신호가 페이딩되나요?",
+    "statement": "당신의 신호가 페이딩됩니다",
+    "usage": "신호 세기 변동"
+  },
+  {
+    "code": "QSL",
+    "question": "확인할 수 있나요?",
+    "statement": "확인합니다",
+    "usage": "수신 확인"
+  },
+  {
+    "code": "QSY",
+    "question": "주파수를 바꿀까요?",
+    "statement": "주파수를 ...로 바꾸세요",
+    "usage": "주파수 변경"
+  },
+  {
+    "code": "QTH",
+    "question": "당신의 위치는?",
+    "statement": "제 위치는...",
+    "usage": "위치 정보 교환"
+  }
+]
