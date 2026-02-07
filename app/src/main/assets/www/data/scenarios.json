@@ -1,0 +1,115 @@
+{
+  "basic_qso": {
+    "title": "기본 QSO (HL1ABC ↔ DS2XYZ)",
+    "description": "서울의 민호와 부산의 준희 간 표준 교신",
+    "steps": [
+      {
+        "step": 1,
+        "role": "caller",
+        "callsign": "HL1ABC",
+        "action": "cq_call",
+        "text": "CQ CQ CQ DE HL1ABC HL1ABC K",
+        "instruction": "CQ를 호출하여 교신 상대를 찾습니다"
+      },
+      {
+        "step": 2,
+        "role": "responder",
+        "callsign": "DS2XYZ",
+        "action": "response",
+        "text": "HL1ABC DE DS2XYZ DS2XYZ K",
+        "instruction": "호출자의 콜사인을 먼저 보내고 자신의 콜사인을 답합니다",
+        "userInput": true,
+        "template": "[CALLER] DE [YOUR_CALL] [YOUR_CALL] K"
+      },
+      {
+        "step": 3,
+        "role": "caller",
+        "callsign": "HL1ABC",
+        "action": "first_exchange",
+        "text": "DS2XYZ DE HL1ABC GA OM TNX FER CALL UR RST 579 579 QTH SEOUL NAME MINHO MINHO HW CPY? DS2XYZ DE HL1ABC K",
+        "instruction": "인사, RST 리포트, 위치, 이름을 전송합니다"
+      },
+      {
+        "step": 4,
+        "role": "responder",
+        "callsign": "DS2XYZ",
+        "action": "first_exchange_response",
+        "text": "HL1ABC DE DS2XYZ R R GA MINHO TNX FER RPT UR RST 589 589 QTH BUSAN NAME JUNHEE JUNHEE HW? HL1ABC DE DS2XYZ K",
+        "instruction": "수신 확인 후 자신의 RST, 위치, 이름을 전송합니다",
+        "userInput": true,
+        "template": "[CALLER] DE [YOUR_CALL] R R GA [NAME] TNX FER RPT UR RST [RST] [RST] QTH [QTH] NAME [YOUR_NAME] [YOUR_NAME] HW? [CALLER] DE [YOUR_CALL] K",
+        "blanks": ["NAME", "RST", "QTH", "YOUR_NAME"]
+      },
+      {
+        "step": 5,
+        "role": "caller",
+        "callsign": "HL1ABC",
+        "action": "second_exchange",
+        "text": "DS2XYZ DE HL1ABC R R FB JUNHEE ALL SOLID HR WX WARM TODAY 20C RIG ELECRAFT K3 PWR 100W ANT DIPOLE TNX QSO HPE CU AGN 73 ES GUD DX DS2XYZ DE HL1ABC SK",
+        "instruction": "추가 정보 교환 후 종료 인사를 합니다"
+      },
+      {
+        "step": 6,
+        "role": "responder",
+        "callsign": "DS2XYZ",
+        "action": "closing",
+        "text": "HL1ABC DE DS2XYZ R R TNX MINHO FB QSO GL ES 73 HL1ABC DE DS2XYZ SK",
+        "instruction": "종료 인사로 마무리합니다",
+        "userInput": true,
+        "template": "[CALLER] DE [YOUR_CALL] R R TNX [NAME] FB QSO GL ES 73 [CALLER] DE [YOUR_CALL] SK"
+      },
+      {
+        "step": 7,
+        "role": "caller",
+        "callsign": "HL1ABC",
+        "action": "final_ack",
+        "text": "TU EE",
+        "instruction": "최종 확인 (선택사항)"
+      }
+    ]
+  },
+  "contest_qso": {
+    "title": "콘테스트 QSO (간소화)",
+    "description": "빠른 교신을 위한 최소 정보 교환",
+    "steps": [
+      {
+        "step": 1,
+        "role": "caller",
+        "callsign": "HL1ABC",
+        "text": "CQ TEST DE HL1ABC HL1ABC",
+        "instruction": "콘테스트 모드는 K를 생략합니다"
+      },
+      {
+        "step": 2,
+        "role": "responder",
+        "callsign": "DS2XYZ",
+        "text": "DS2XYZ",
+        "instruction": "콜사인만 한 번 보냅니다",
+        "userInput": true
+      },
+      {
+        "step": 3,
+        "role": "caller",
+        "callsign": "HL1ABC",
+        "text": "DS2XYZ 5NN 001",
+        "instruction": "599를 5NN으로, 시리얼 번호 전송"
+      },
+      {
+        "step": 4,
+        "role": "responder",
+        "callsign": "DS2XYZ",
+        "text": "R 5NN 023",
+        "instruction": "수신 확인 후 자신의 리포트와 시리얼 번호",
+        "userInput": true,
+        "template": "R 5NN [SERIAL]"
+      },
+      {
+        "step": 5,
+        "role": "caller",
+        "callsign": "HL1ABC",
+        "text": "TU HL1ABC TEST",
+        "instruction": "간단히 종료 후 다음 CQ"
+      }
+    ]
+  }
+}
